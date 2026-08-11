@@ -1,0 +1,113 @@
+{
+  "name": "simplify-claude",
+  "displayName": "Simplify Claude",
+  "description": "One click turns your last Claude Code session into a short, plain-English summary. Reads the local transcript, no copy-paste, no chat clutter. Works with OpenAI or Anthropic.",
+  "version": "0.3.0",
+  "publisher": "MariumNoor",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "claude",
+    "claude code",
+    "openai",
+    "simplify",
+    "plain english",
+    "explain",
+    "summary"
+  ],
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#1f1f1f",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marium-noor/simplify-claude"
+  },
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "simplifyClaude.explainLastSession",
+        "title": "Simplify last Claude Code session",
+        "category": "Simplify Claude"
+      },
+      {
+        "command": "simplifyClaude.explainSelection",
+        "title": "Simplify selected text",
+        "category": "Simplify Claude"
+      },
+      {
+        "command": "simplifyClaude.setup",
+        "title": "Choose provider and set API key",
+        "category": "Simplify Claude"
+      },
+      {
+        "command": "simplifyClaude.clearKeys",
+        "title": "Clear stored API keys",
+        "category": "Simplify Claude"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "simplifyClaude.explainSelection",
+          "when": "editorHasSelection",
+          "group": "1_modification"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Simplify Claude",
+      "properties": {
+        "simplifyClaude.provider": {
+          "type": "string",
+          "enum": [
+            "openai",
+            "anthropic"
+          ],
+          "enumDescriptions": [
+            "OpenAI (default, cheapest model gpt-4.1-nano)",
+            "Anthropic (claude-haiku-4-5)"
+          ],
+          "default": "openai",
+          "description": "Which AI provider writes the plain-English summary."
+        },
+        "simplifyClaude.openaiModel": {
+          "type": "string",
+          "default": "gpt-4.1-nano",
+          "description": "OpenAI model. gpt-4.1-nano is cheapest. gpt-5.6-luna is a stronger step-up."
+        },
+        "simplifyClaude.anthropicModel": {
+          "type": "string",
+          "default": "claude-haiku-4-5",
+          "description": "Anthropic model. Haiku is cheap and fast; a Sonnet model gives deeper detail."
+        },
+        "simplifyClaude.maxTranscriptChars": {
+          "type": "number",
+          "default": 60000,
+          "description": "Maximum transcript characters sent to the API (most recent part of the session is kept)."
+        },
+        "simplifyClaude.extraInstructions": {
+          "type": "string",
+          "default": "",
+          "description": "Optional extra prompt instructions, e.g. 'explain in Roman Urdu' or 'assume I know Next.js'."
+        },
+        "simplifyClaude.showStatusBarButton": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 'Simplify session' button in the status bar."
+        }
+      }
+    }
+  }
+}
